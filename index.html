@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journal Index Explorer - SCImago & SINTA</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- PapaParse for CSV parsing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo-area">
+                <i class="fa-solid fa-book-journal-whills logo-icon"></i>
+                <h1>Journal Index Explorer</h1>
+            </div>
+            <p class="subtitle">Pencarian cepat untuk indeks SCImagoJR (Q1-Q4) dan SINTA.</p>
+        </header>
+
+        <section class="data-loaders glass-panel">
+            <div class="loader-card" id="scimago-loader">
+                <div class="loader-header">
+                    <i class="fa-solid fa-globe"></i>
+                    <h2>SCImagoJR Data</h2>
+                </div>
+                <p>Pilih file CSV SCImagoJR (misal: <code>data/scimagojr 2025.csv</code>).</p>
+                <div class="file-input-wrapper">
+                    <button class="btn-upload"><i class="fa-solid fa-upload"></i> Pilih File CSV</button>
+                    <input type="file" id="scimago-file" accept=".csv">
+                </div>
+                <div class="status" id="scimago-status">
+                    <span class="status-indicator red"></span>
+                    <span class="status-text">Belum ada data dimuat.</span>
+                </div>
+            </div>
+
+            <div class="loader-card" id="sinta-loader">
+                <div class="loader-header">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <h2>SINTA Data</h2>
+                </div>
+                <p>Saat ini SINTA tidak bisa diakses/dieksplor. Jika Anda memiliki file CSV/Excel SINTA lokal, masukkan di sini.</p>
+                <div class="file-input-wrapper">
+                    <button class="btn-upload"><i class="fa-solid fa-upload"></i> Pilih File CSV (Opsional)</button>
+                    <input type="file" id="sinta-file" accept=".csv">
+                </div>
+                <div class="status" id="sinta-status">
+                    <span class="status-indicator red"></span>
+                    <span class="status-text">Belum ada data dimuat.</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="search-section glass-panel">
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="search-input" placeholder="Ketik nama jurnal (misal: Nature, Accounting...)" disabled>
+                <button id="clear-search" class="hidden"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </section>
+
+        <section class="results-section">
+            <div id="results-container" class="results-grid">
+                <!-- Results will be injected here -->
+            </div>
+            <div id="empty-state" class="empty-state">
+                <i class="fa-regular fa-folder-open"></i>
+                <p>Silakan muat dataset terlebih dahulu dan ketikkan nama jurnal untuk mencari.</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
